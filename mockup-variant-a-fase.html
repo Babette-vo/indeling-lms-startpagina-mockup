@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFAS Kennisportaal · Mijn overzicht (Variant A · per fase)</title>
+<style>
+  :root{
+    --navy:#163a63; --navy2:#1d4e8f; --blue:#2f6cb3; --pill:#2d6cb5;
+    --teal1:#16909c; --teal2:#0f6f7a;
+    --ana1:#3570a8; --ana2:#285b8c;
+    --green1:#49a84a; --green2:#2f8a3d;
+    --orange1:#f0962d; --orange2:#e67e18;
+    --btn:#f6911e; --btn-h:#e07f10;
+    --ink:#1f3a5f; --muted:#6b7a8d; --line:#e3e8ee; --bg:#eef1f4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:#22303f}
+  a{text-decoration:none}
+
+  /* top chrome */
+  .topbar{height:64px;background:
+      linear-gradient(135deg,rgba(255,255,255,.06) 25%,transparent 25%) ,
+      linear-gradient(225deg,rgba(255,255,255,.05) 25%,transparent 25%),
+      linear-gradient(120deg,var(--navy),var(--navy2));
+    display:flex;align-items:center;justify-content:center}
+  .logo{color:#fff;font-size:22px;letter-spacing:.5px}
+  .logo b{font-style:italic;font-weight:800}
+  .logo span{font-weight:400;margin-left:6px;opacity:.95}
+
+  .navbar{background:linear-gradient(120deg,var(--navy2),#215193);height:48px;display:flex;
+    align-items:center;justify-content:space-between;padding:0 28px}
+  .mijn{background:var(--pill);color:#fff;border:none;border-radius:4px;padding:9px 16px;
+    font-weight:600;font-size:13px;cursor:pointer}
+  .nav-right{display:flex;align-items:center;gap:22px;color:#eaf1fb;font-size:13px}
+  .nav-user{display:flex;align-items:center;gap:8px}
+  .avatar{width:24px;height:24px;border-radius:50%;background:#cdd9e8}
+
+  .pagehead{background:linear-gradient(120deg,#2a62a6,#2f6cb3);padding:16px 28px}
+  .pagehead h1{margin:0;color:#fff;font-size:20px;font-weight:600}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  .tabs{background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;padding:0 28px}
+  .tab{padding:14px 16px;font-size:13px;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer}
+  .tab.active{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+  .tab .count{display:inline-block;min-width:18px;height:18px;line-height:18px;text-align:center;
+    background:#e7edf4;border-radius:9px;font-size:11px;margin-left:6px;color:#56657a}
+  .tab.active .count{background:var(--blue);color:#fff}
+
+  .toolbar{padding:18px 0 4px}
+  .search{width:100%;height:42px;border:1px solid var(--line);border-radius:6px;background:#fff;
+    display:flex;align-items:center;padding:0 14px;color:var(--muted);font-size:14px;margin-bottom:10px;
+    justify-content:space-between}
+  .sort{width:100%;height:40px;border:1px solid var(--line);border-radius:6px;background:#fff;
+    display:flex;align-items:center;padding:0 14px;color:#3f5168;font-size:13px;justify-content:space-between}
+
+  /* section headers */
+  .section{margin:26px 0 6px;display:flex;align-items:center;gap:12px}
+  .section .bar{flex:1;height:1px;background:var(--line)}
+  .phase-tag{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+    border-radius:20px;padding:7px 14px;font-size:12px;font-weight:700;letter-spacing:1px;color:#33496a}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--blue)}
+  .dot.green{background:var(--green1)} .dot.orange{background:var(--orange1)} .dot.grey{background:#b5c0cd}
+  .meta{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0}
+
+  /* grid + tiles */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:14px}
+  @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+  .tile{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;
+    display:flex;flex-direction:column;min-height:250px;box-shadow:0 1px 2px rgba(20,40,70,.04)}
+  .tile.muted{opacity:.55}
+
+  .head{height:96px;position:relative;padding:12px 14px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+  .head .doc{position:absolute;top:0;left:12px;width:26px;height:30px;background:#fff;border-radius:0 0 4px 4px;
+    display:flex;align-items:center;justify-content:center;color:#5b6b7f;font-size:13px}
+  .eyebrow{font-size:12px;opacity:.9}
+  .htitle{font-size:19px;font-weight:700;line-height:1.1}
+  .hsub{font-size:13px;opacity:.95}
+  .head.teal{background:linear-gradient(135deg,var(--teal1),var(--teal2))}
+  .head.ana{background:linear-gradient(135deg,var(--ana1),var(--ana2))}
+  .head.green{background:linear-gradient(135deg,var(--green1),var(--green2))}
+  .head.orange{background:linear-gradient(135deg,var(--orange1),var(--orange2))}
+  .head.photo-simplr{background:linear-gradient(160deg,#bcd3e8,#8fb98f 60%,#6f9f6f)}
+  .head.photo-start{background:linear-gradient(160deg,#cfe0ef,#9ab98f 55%,#7a6b52)}
+  .badge{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.92);color:#b5651d;
+    font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px}
+
+  .body{padding:14px;flex:1;display:flex;flex-direction:column}
+  .ttl{color:var(--blue);font-size:14px;font-weight:600;line-height:1.35}
+  .status{margin-top:auto;color:var(--muted);font-size:12px;padding-top:10px}
+  .prog-row{display:flex;justify-content:space-between;font-size:12px;color:#55667a;margin-top:auto}
+  .prog{height:7px;background:#e7edf4;border-radius:4px;margin-top:6px;overflow:hidden}
+  .prog > i{display:block;height:100%;background:var(--blue);border-radius:4px}
+
+  .actions{padding:12px 14px;border-top:1px solid #f1f4f7;display:flex;gap:8px}
+  .btn{flex:1;height:36px;border-radius:5px;border:1px solid transparent;font-size:13px;font-weight:600;cursor:pointer}
+  .btn-primary{background:var(--btn);color:#fff}
+  .btn-primary:hover{background:var(--btn-h)}
+  .btn-outline{background:#fff;color:var(--blue);border-color:#cfdae6}
+
+  .note{font-size:12px;color:var(--muted);margin:6px 0 0}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);
+    border-radius:6px;padding:10px 14px;font-size:12px;color:#3f5168;margin-top:10px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+</style>
+</head>
+<body>
+  <div class="topbar"><div class="logo"><b>AFAS</b><span>Kennisportaal</span></div></div>
+
+  <div class="navbar">
+    <button class="mijn">▾ &nbsp;MIJN OVERZICHT</button>
+    <div class="nav-right">
+      <div class="nav-user"><span class="avatar"></span> ULLA DUNSELM… ▾</div>
+      <span>🔔</span><span>HELP</span>
+    </div>
+  </div>
+
+  <div class="pagehead"><h1>Mijn overzicht</h1></div>
+
+  <div class="tabs">
+    <div class="tab active">Alles <span class="count">30</span></div>
+    <div class="tab">Actief <span class="count">1</span></div>
+    <div class="tab">Nog niet gestart <span class="count">29</span></div>
+  </div>
+
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="search"><span>🔎&nbsp; Zoeken…</span><span>⚙</span></div>
+      <div class="sort"><span>↕&nbsp; Sorteer op: <b>Leerroute (fase)</b></span><span>▾</span></div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--green1)"></i> Projectstart</span>
+        <span><i class="sw" style="background:var(--ana1)"></i> Opleiding / Analyse</span>
+        <span><i class="sw" style="background:var(--orange1)"></i> Inrichting</span>
+      </div>
+    </div>
+
+    <!-- ALTIJD EERST -->
+    <div class="section"><span class="phase-tag"><span class="dot green"></span>AAN DE SLAG</span><span class="bar"></span><span class="meta">Start hier · voor elke klant</span></div>
+    <div class="grid">
+      <div class="tile">
+        <div class="head photo-simplr"></div>
+        <div class="body"><div class="ttl">Hoe werkt SIMPLR</div><div class="status">Nog niet gestart</div></div>
+        <div class="actions"><button class="btn btn-primary">Start</button></div>
+      </div>
+      <div class="tile">
+        <div class="head photo-start"></div>
+        <div class="body"><div class="ttl">Projectstart - Projectlid</div><div class="status">Nog niet gestart</div></div>
+        <div class="actions"><button class="btn btn-outline">Meer informatie</button><button class="btn btn-primary">Start</button></div>
+      </div>
+    </div>
+
+    <!-- FASE ANALYSE -->
+    <div class="section"><span class="phase-tag"><span class="dot"></span>FASE 1 · ANALYSE</span><span class="bar"></span><span class="meta">Opleidingen + voorbereiding analysesessies</span></div>
+
+    <p class="note"><b>ERP</b></p>
+    <div class="grid">
+      <!-- Financieel -->
+      <div class="tile"><div class="head teal"><span class="doc">▤</span><span class="eyebrow">Werkgroep</span><span class="htitle">Financieel</span><span class="hsub">Opleidingen</span></div>
+        <div class="body"><div class="ttl">Werkgroep Financieel - Opleidingen</div></div>
+        <div class="actions"><button class="btn btn-outline">Bekijk (3)</button></div></div>
+      <div class="tile"><div class="head ana"><span class="doc">▤</span><span class="eyebrow">Werkgroep</span><span class="htitle">Financieel</span><span class="hsub">Voorbereiding analysesessies</span></div>
+        <div class="body"><div class="ttl">Werkgroep Financieel - Voorbereiding analysesessies</div></div>
+        <div class="actions"><button class="btn btn-outline">Bekijk (1)</button></div></div>
+      <!-- CRM -->
+      <div class="tile"><div class="head teal"><span class="doc">▤</span><span class="eyebrow">Werkgroep</span><span class="htitle">CRM</span><span class="hsub">Opleidingen</span></div>
+        <div class="body"><div class="ttl">Werkgroep CRM - Opleidingen</div></div>
+        <div class="actions"><button class="btn btn-outline">Bekijk (2)</button></div></div>
+      <div class="tile"><div class="head ana"><span class="doc">▤</span><span class="eyebrow">Werkgroep</span><span class="htitle">CRM</span><span class="hsub">Voorbereiding analysesessies</span></div>
+        <div class="body"><div class="ttl">Werkgroep CRM - Voorbereiding analysesessies</div></div>
+        <div class="actions"><button class="btn btn-outline">Bekijk (1)</button></div></div>
+      <!-- Projecten -->
+      <div class="tile"><div class="head teal"><span class="doc">▤</span><span class="eyebrow">Werkgroep</span><span class="htitle">Projecten</span><span class="hsub">Opleidingen</span></div>
+        <div class="body"><div class="ttl">Werkgroep Projecten - Opleidingen</div></div>
+        <div class="actions"><button class="btn btn-outline">Bekijk (3)</button></div></div>
+      <div class="tile"><div class="head ana"><span class="doc">▤</span><span class="eyebrow">Werkgroep</span><span class="htitle">Projecten</span><span class="hsub">Voorbereiding analysesessies</span></div>
+        <div class="body"><div class="ttl">Werkgroep Projecten - Voorbereiding analysesessies</div></div>
+        <div class="actions"><button class="btn btn-outline">Bekijk (1)</button></div></div>
+      <!-- Ordermanagement -->
+      <div class="tile"><div class="head teal"><span class="doc">▤</span><span class="eyebrow">Werkgroep</span><span class="htitle">Ordermanagement</span><span class="hsub">Opleidingen</span></div>
+        <div class="body"><div class="ttl">Werkgroep Ordermanagement - Opleidingen</div></div>
+        <div class="actions"><button class="btn btn-outline">Bekijk (4)</button></div></div>
+      <div class="tile"><div class="head ana"><span class="doc">▤</span><span class="eyebrow">Werkgroep</span><span class="htitle">Ordermanagement</span><span class="hsub">Voorbereiding analysesessies</span></div>
+        <div class="body"><div class="ttl">Werkgroep Ordermanagement - Voorbereiding analysesessies</div></div>
+        <div class="actions"><button class="btn btn-outline">Bekijk (1)</button></div></div>
+      <!-- Abonnementen -->
+      <div class="tile"><div class="head teal"><span class="doc">▤</span><span class="eyebrow">Werkgroep</span><span class="htitle">Abonnementen</span><span class="hsub">Opleidingen</span></div>
+        <div class="body"><div class="ttl">Werkgroep Abonnementen - Opleidingen</div></div>
+        <div class="actions"><button class="btn btn-outline">Bekijk (2)</button></div></div>
+      <div class="tile"><div class="head ana"><span class="doc">▤</span><span class="eyebrow">Werkgroep</span><span class="htitle">Abonnementen</span><span class="hsub">Voorbereiding analysesessies</span></div>
+        <div class="body"><div class="ttl">Werkgroep Abonnementen - Voorbereiding analysesessies</div></div>
+        <div class="actions"><button class="btn btn-outline">Bekijk (1)</button></div></div>
+    </div>
+
+    <p class="note"><b>HRM-Payroll</b></p>
+    <div class="grid">
+      <div class="tile"><div class="head teal"><span class="doc">▤</span><span class="eyebrow">Werkgroep</span><span class="htitle">HRM</span><span class="hsub">Opleidingen</span></div>
+        <div class="body"><div class="ttl">Werkgroep HRM - Opleidingen</div></div>
+        <div class="actions"><button class="btn btn-outline">Bekijk (2)</button></div></div>
+      <div class="tile"><div class="head ana"><span class="doc">▤</span><span class="eyebrow">Werkgroep</span><span class="htitle">HRM</span><span class="hsub">Voorbereiding analysesessies</span></div>
+        <div class="body"><div class="ttl">Werkgroep HRM - Voorbereiding analysesessies</div></div>
+        <div class="actions"><button class="btn btn-outline">Bekijk (1)</button></div></div>
+      <div class="tile"><div class="head teal"><span class="doc">▤</span><span class="eyebrow">Werkgroep</span><span class="htitle">Payroll</span><span class="hsub">Opleidingen</span></div>
+        <div class="body"><div class="ttl">Werkgroep Payroll - Opleidingen</div></div>
+        <div class="actions"><button class="btn btn-outline">Bekijk (2)</button></div></div>
+      <div class="tile"><div class="head ana"><span class="doc">▤</span><span class="eyebrow">Werkgroep</span><span class="htitle">Payroll</span><span class="hsub">Voorbereiding analysesessies</span></div>
+        <div class="body"><div class="ttl">Werkgroep Payroll - Voorbereiding analysesessies</div></div>
+        <div class="actions"><button class="btn btn-outline">Bekijk (1)</button></div></div>
+    </div>
+
+    <!-- FASE REALISATIE -->
+    <div class="section"><span class="phase-tag"><span class="dot orange"></span>FASE 2 · REALISATIE</span><span class="bar"></span><span class="meta">Realisatie-opleidingen + inrichtingssessies</span></div>
+    <div class="grid">
+      <div class="tile"><div class="head orange"><span class="badge">Beschikbaar tot 14-7-2027</span><span class="htitle" style="margin-top:14px">Inrichtingssessie</span></div>
+        <div class="body"><div class="ttl">Inrichtingsreis De Financiële administratie</div>
+          <div class="prog-row"><span>Activiteiten</span><span>70%</span></div><div class="prog"><i style="width:70%"></i></div></div>
+        <div class="actions"><button class="btn btn-primary">Ga verder ▾</button></div></div>
+      <div class="tile"><div class="head orange"><span class="htitle">Inrichtingssessie</span></div>
+        <div class="body"><div class="ttl">Inrichtingsreis CRM</div><div class="status">Nog niet gestart</div></div>
+        <div class="actions"><button class="btn btn-outline">Meer informatie</button><button class="btn btn-primary">Start</button></div></div>
+      <div class="tile"><div class="head orange"><span class="htitle">Inrichtingssessie</span></div>
+        <div class="body"><div class="ttl">Inrichtingsreis Projecten</div><div class="status">Nog niet gestart</div></div>
+        <div class="actions"><button class="btn btn-outline">Meer informatie</button><button class="btn btn-primary">Start</button></div></div>
+      <div class="tile"><div class="head orange"><span class="htitle">Inrichtingssessie</span></div>
+        <div class="body"><div class="ttl">Inrichtingsreis HRM</div><div class="status">Nog niet gestart</div></div>
+        <div class="actions"><button class="btn btn-outline">Meer informatie</button><button class="btn btn-primary">Start</button></div></div>
+    </div>
+
+    <!-- TOEKOMST -->
+    <div class="section"><span class="phase-tag"><span class="dot grey"></span>FASE 3-5 · TEST / GO-LIVE / NAZORG</span><span class="bar"></span><span class="meta">Nog geen content beschikbaar</span></div>
+    <div class="grid">
+      <div class="tile muted"><div class="head" style="background:#b7c2cf"><span class="htitle">Test</span></div>
+        <div class="body"><div class="ttl">Nog geen content</div><div class="status">Volgt in een latere fase</div></div>
+        <div class="actions"><button class="btn btn-outline" disabled>Binnenkort</button></div></div>
+      <div class="tile muted"><div class="head" style="background:#b7c2cf"><span class="htitle">Go-live</span></div>
+        <div class="body"><div class="ttl">Nog geen content</div><div class="status">Volgt in een latere fase</div></div>
+        <div class="actions"><button class="btn btn-outline" disabled>Binnenkort</button></div></div>
+      <div class="tile muted"><div class="head" style="background:#b7c2cf"><span class="htitle">Nazorg</span></div>
+        <div class="body"><div class="ttl">Nog geen content</div><div class="status">Volgt in een latere fase</div></div>
+        <div class="actions"><button class="btn btn-outline" disabled>Binnenkort</button></div></div>
+    </div>
+
+    <div style="height:40px"></div>
+  </div>
+</body>
+</html>
