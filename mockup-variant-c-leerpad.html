@@ -25,14 +25,14 @@
   .choice[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
   .summary{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
   .summary strong{color:var(--ink)}.summary-text{flex:1;min-width:180px}.progress{height:8px;background:#e7edf4;border-radius:8px;margin-top:9px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green)}
-  .legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px}.legend span{display:flex;align-items:center;gap:6px}.sw{width:10px;height:10px;border-radius:50%;background:#aab8c7}.sw.done{background:var(--green)}.sw.open{background:var(--blue)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px}.legend span{display:flex;align-items:center;gap:6px}.sw{width:10px;height:10px;border-radius:50%;background:#aab8c7}.sw.done{background:var(--green)}.sw.active{background:#0f6f7a}.sw.open{background:var(--blue)}
   .path{list-style:none;padding:0;margin:24px 0 0}.phase{position:relative;padding:0 0 20px 52px}.phase:not(:last-child):before{content:"";position:absolute;left:19px;top:36px;bottom:0;width:3px;background:#cfdae5}
   .marker{position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#e1e7ed;color:#5e7084;font-weight:700;border:3px solid var(--bg)}
-  .phase.done .marker{background:var(--green);color:#fff}.phase.open .marker{background:var(--blue);color:#fff}
+  .phase.done .marker{background:var(--green);color:#fff}.phase.open .marker{background:var(--blue);color:#fff}.phase.active .marker{background:#0f6f7a;color:#fff}
   .phase-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 20px;box-shadow:0 1px 2px rgba(20,40,70,.04)}
-  .phase.open .phase-card{border-color:#9cbbde}.phase-top{display:flex;justify-content:space-between;align-items:start;gap:12px}.phase-label{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+  .phase.open .phase-card{border-color:#9cbbde}.phase.active .phase-card{border-color:#79b9bf}.phase-top{display:flex;justify-content:space-between;align-items:start;gap:12px}.phase-label{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
   .phase h3{color:var(--ink);font-size:17px;margin:4px 0 5px}.phase p{color:var(--muted);font-size:13px;margin:0;line-height:1.5}
-  .status{white-space:nowrap;border-radius:20px;padding:5px 10px;background:#eff2f5;color:#596b7d;font-size:12px;font-weight:600}.done .status{background:#e5f4e7;color:#267236}.open .status{background:#e8f1fb;color:#245a98}
+  .status{white-space:nowrap;border-radius:20px;padding:5px 10px;background:#eff2f5;color:#596b7d;font-size:12px;font-weight:600}.done .status{background:#e5f4e7;color:#267236}.open .status{background:#e8f1fb;color:#245a98}.active .status{background:#e0f2f2;color:#0f6f7a}
   .step{margin-top:14px;padding-top:12px;border-top:1px solid #edf1f5;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#33496a}.step + .step{margin-top:10px}
   .step-name small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
   .complete{background:var(--orange);border:0;border-radius:5px;padding:9px 13px;color:#fff;font-weight:600;cursor:pointer;white-space:nowrap}.complete:hover{background:#e07f10}
@@ -49,7 +49,7 @@
   <main class="wrap">
     <a class="back" href="index.html">← Terug naar de varianten</a>
     <div class="intro"><div><h2>Jouw leerpad</h2><p>Ontdek per projectfase wat je al hebt gedaan en wat er nog aankomt.</p></div></div>
-    <div class="demo"><strong>Dit is een demonstratie.</strong> Rond een voorbeeldonderdeel af om de volgende stap vrij te spelen. Je voortgang wordt niet opgeslagen en begint opnieuw als je de pagina vernieuwt.</div>
+    <div class="demo"><strong>Dit is een demonstratie.</strong> SIMPLR is actief; rond het voorbeeld af om de volgende stap vrij te spelen. Daarna volg je opleiding → voorbereiding analyse → inrichting. Je voortgang wordt niet opgeslagen en begint opnieuw als je de pagina vernieuwt.</div>
     <section class="subject" aria-labelledby="subject-title">
       <h3 id="subject-title">Kies je onderwerp</h3>
       <p class="help">De projectstart is voor iedereen gelijk. Daarna volg je een eigen pad per onderwerp.</p>
@@ -60,7 +60,7 @@
     </section>
     <section class="summary" aria-label="Voortgang van het gekozen leerpad">
       <div class="summary-text"><strong id="progress-label"></strong><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Voortgang leerpad"><span id="progress-fill"></span></div></div>
-      <div class="legend"><span><i class="sw done"></i>Afgerond</span><span><i class="sw open"></i>Open</span><span><i class="sw"></i>Volgt later</span></div>
+      <div class="legend"><span><i class="sw done"></i>Afgerond</span><span><i class="sw active"></i>Actief</span><span><i class="sw open"></i>Start nu</span><span><i class="sw"></i>Nog niet gestart</span></div>
     </section>
     <p id="announcement" class="help" role="status" aria-live="polite"></p>
     <ol class="path" id="path" aria-label="Projectfasen"></ol>
@@ -68,11 +68,12 @@
   </main>
 <script>
   const subjects = {
-    financieel: { label: 'Financieel', completed: 0 },
-    hrm: { label: 'HRM', completed: 0 }
+    financieel: { label: 'Financieel', completed: 0, active: false },
+    hrm: { label: 'HRM', completed: 0, active: false }
   };
   let selected = 'financieel';
   let startCompleted = 0;
+  let startActive = true;
   const startSteps = ['Hoe werkt SIMPLR', 'Projectstart - Projectlid'];
   const phases = [
     { title: 'Analyse', description: 'Maak kennis met de analysefase.', item: 'Introductie analyse' },
@@ -94,28 +95,28 @@
     document.getElementById('progress-fill').style.width = `${percent}%`;
     document.querySelectorAll('.choice').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.subject === selected)));
 
-    const startState = startCompleted === startSteps.length ? 'done' : 'open';
+    const startState = startCompleted === startSteps.length ? 'done' : startActive ? 'active' : 'open';
     const startRows = startSteps.map((step, index) => {
-      const state = index < startCompleted ? 'done' : index === startCompleted ? 'open' : 'locked';
+      const state = index < startCompleted ? 'done' : index === startCompleted ? (startActive ? 'active' : 'open') : 'locked';
       return stepRow(step, state, 'start');
     }).join('');
     let markup = phaseCard(1, 'Projectstart', 'Begin samen met de basis van je project.', startState, startRows);
     phases.forEach((phase, index) => {
-      const state = index < subject.completed ? 'done' : startCompleted === startSteps.length && index === subject.completed ? 'open' : 'locked';
+      const state = index < subject.completed ? 'done' : startCompleted === startSteps.length && index === subject.completed ? (subject.active ? 'active' : 'open') : 'locked';
       markup += phaseCard(index + 2, phase.title, phase.description, state, stepRow(`${phase.item} ${subject.label}`, state, 'subject'));
     });
     document.getElementById('path').innerHTML = markup;
   }
 
   function stepRow(name, state, type) {
-    const action = state === 'open'
-      ? `<button type="button" class="complete" data-complete="${type}">Voorbeeld afronden</button>`
-      : `<span class="step-state ${state}">${state === 'done' ? '✓ Afgerond' : 'Volgt later'}</span>`;
+    const action = state === 'open' || state === 'active'
+      ? `<button type="button" class="complete" data-type="${type}" data-action="${state === 'open' ? 'start' : 'complete'}">${state === 'open' ? 'Start voorbeeld' : 'Voorbeeld afronden'}</button>`
+      : `<span class="step-state ${state}">${state === 'done' ? '✓ Afgerond' : 'Nog niet gestart · volgt later'}</span>`;
     return `<div class="step"><div class="step-name">${name}<small>Voorbeeldonderdeel</small></div>${action}</div>`;
   }
 
   function phaseCard(number, title, description, state, content) {
-    const status = { done: 'Afgerond', open: 'Nu open', locked: 'Volgt later' }[state];
+    const status = { done: 'Afgerond', active: 'Actief · start nu', open: 'Start nu', locked: 'Nog niet gestart' }[state];
     return `<li class="phase ${state}"><span class="marker" aria-hidden="true">${state === 'done' ? '✓' : number}</span><div class="phase-card"><div class="phase-top"><div><span class="phase-label">Fase ${number}</span><h3>${title}</h3><p>${description}</p></div><span class="status">${status}</span></div>${content}</div></li>`;
   }
 
@@ -127,12 +128,19 @@
     document.getElementById('announcement').textContent = `Leerpad ${subjects[selected].label} geselecteerd.`;
   });
   document.getElementById('path').addEventListener('click', event => {
-    const button = event.target.closest('button[data-complete]');
+    const button = event.target.closest('button[data-action]');
     if (!button) return;
-    if (button.dataset.complete === 'start') startCompleted++;
-    else subjects[selected].completed++;
+    const isStartPhase = button.dataset.type === 'start';
+    const isStarting = button.dataset.action === 'start';
+    if (isStartPhase) {
+      startActive = isStarting;
+      if (!isStarting) startCompleted++;
+    } else {
+      subjects[selected].active = isStarting;
+      if (!isStarting) subjects[selected].completed++;
+    }
     render();
-    document.getElementById('announcement').textContent = 'Onderdeel afgerond. Het leerpad is bijgewerkt.';
+    document.getElementById('announcement').textContent = isStarting ? 'Onderdeel gestart.' : 'Onderdeel afgerond. Het leerpad is bijgewerkt.';
     const next = document.querySelector('#path .complete');
     if (next) next.focus();
     else document.querySelector('.choice[aria-pressed="true"]').focus();

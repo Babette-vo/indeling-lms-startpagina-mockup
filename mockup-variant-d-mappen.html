@@ -43,10 +43,10 @@
     <a class="back" href="index.html">← Terug naar de varianten</a>
     <h2>Jouw projectomgeving</h2>
     <p class="lead">Begin met de projectstart en vind daarna alle onderdelen per werkgroep bij elkaar.</p>
-    <div class="demo"><strong>Voorbeeld van voortgang.</strong> SIMPLR en de projectstart zijn actief; de grijze werkgroepen zijn nog niet gestart. De mappen zijn in deze demonstratie wel te openen om de inhoud te bekijken. De trainingen zelf zijn niet gekoppeld.</div>
+    <div class="demo"><strong>Voorbeeld van voortgang.</strong> Start nu met SIMPLR en de projectstart; beide zijn actief. De grijze werkgroepen zijn nog niet gestart. Volg per werkgroep: opleiding → voorbereiding analyse → inrichting. De mappen zijn in deze demonstratie wel te openen; de trainingen zelf zijn niet gekoppeld.</div>
     <div class="section"><h3>AAN DE SLAG</h3><span class="bar"></span><span class="meta">Start hier · voor elke klant</span></div>
     <div class="start-grid">
-      <div class="tile"><div class="tile-head"></div><div class="tile-body"><strong>Hoe werkt SIMPLR</strong><p>Training · voorbeeld</p><span class="active-status">● Actief</span></div></div>
+      <div class="tile"><div class="tile-head"></div><div class="tile-body"><strong>Hoe werkt SIMPLR</strong><p>Training · voorbeeld</p><span class="active-status">● Actief · start nu</span></div></div>
       <div class="tile"><div class="tile-head"></div><div class="tile-body"><strong>Projectstart - Projectlid</strong><p>Training · voorbeeld</p><span class="active-status">● Actief</span></div></div>
     </div>
     <div class="section"><h3>WERKGROEPEN</h3><span class="bar"></span><span class="meta">Open een map om de inhoud te bekijken</span></div>
@@ -65,8 +65,8 @@
   function folder(name) {
     const displayName = name === 'HRM' || name === 'CRM' ? name : name.toLowerCase();
     const subfolders = [
-      { title: 'Voorbereiding analysesessies', items: [`Voorbereiding analysesessie ${displayName} 1`, `Voorbereiding analysesessie ${displayName} 2`] },
       { title: 'Opleidingen', items: [`Startcursus ${displayName} medewerker`, `Startcursus ${displayName} beheerder`] },
+      { title: 'Voorbereiding analysesessies', items: [`Voorbereiding analysesessie ${displayName} 1`, `Voorbereiding analysesessie ${displayName} 2`] },
       { title: `Inrichtingsreizen ${displayName}`, items: [`Inrichtingsreis ${displayName} 1`, `Inrichtingsreis ${displayName} 2`] }
     ];
     return `<details class="folder"><summary><span class="folder-icon" aria-hidden="true">📁</span><span class="folder-heading"><small>Werkgroep</small><strong>${name}</strong><span>Nog niet gestart · 3 submappen</span></span></summary><div class="folder-content"><p>Nog niet gestart · Kies een map om de voorbeeldonderdelen te bekijken.</p>${subfolders.map(subfolder => `<details class="subfolder"><summary><span aria-hidden="true">📁</span>${subfolder.title}</summary><ul>${subfolder.items.map(item => `<li>${item}</li>`).join('')}</ul></details>`).join('')}</div></details>`;

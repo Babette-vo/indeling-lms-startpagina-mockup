@@ -104,6 +104,11 @@
     border-radius:6px;padding:10px 14px;font-size:12px;color:#3f5168;margin-top:10px}
   .legend span{display:inline-flex;align-items:center;gap:7px}
   .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .demo-status{margin:14px 0 0;padding:12px 14px;background:#fff8e9;border:1px solid #f4d7a7;border-radius:6px;color:#71521d;font-size:13px;line-height:1.5}
+  .tile.not-started .head{filter:grayscale(1)}
+  .tile.not-started .ttl{color:#596b79}
+  .tile .status-label{margin-top:auto;padding-top:10px;font-size:12px;font-weight:600;color:#596b79}
+  .tile.is-active .status-label{color:#267236}
 </style>
 </head>
 <body>
@@ -120,9 +125,9 @@
   <div class="pagehead"><h1>Mijn overzicht</h1></div>
 
   <div class="tabs">
-    <div class="tab active">Alles <span class="count">30</span></div>
-    <div class="tab">Actief <span class="count">1</span></div>
-    <div class="tab">Nog niet gestart <span class="count">29</span></div>
+    <div class="tab active">Alles</div>
+    <div class="tab">Actief</div>
+    <div class="tab">Nog niet gestart</div>
   </div>
 
   <div class="wrap">
@@ -134,6 +139,7 @@
         <span><i class="sw" style="background:var(--ana1)"></i> Opleiding / Analyse</span>
         <span><i class="sw" style="background:var(--orange1)"></i> Inrichting</span>
       </div>
+      <p class="demo-status"><b>Voorbeeld van voortgang:</b> start nu met SIMPLR en de projectstart; deze zijn actief. Grijze onderdelen zijn nog niet gestart. Volg daarna per werkgroep: opleiding → voorbereiding analyse → inrichting.</p>
     </div>
 
     <!-- ALTIJD EERST -->
@@ -210,12 +216,11 @@
     </div>
 
     <!-- FASE REALISATIE -->
-    <div class="section"><span class="phase-tag"><span class="dot orange"></span>FASE 2 · REALISATIE</span><span class="bar"></span><span class="meta">Realisatie-opleidingen + inrichtingssessies</span></div>
+    <div class="section"><span class="phase-tag"><span class="dot orange"></span>FASE 2 · REALISATIE</span><span class="bar"></span><span class="meta">Inrichtingssessies</span></div>
     <div class="grid">
-      <div class="tile"><div class="head orange"><span class="badge">Beschikbaar tot 14-7-2027</span><span class="htitle" style="margin-top:14px">Inrichtingssessie</span></div>
-        <div class="body"><div class="ttl">Inrichtingsreis De Financiële administratie</div>
-          <div class="prog-row"><span>Activiteiten</span><span>70%</span></div><div class="prog"><i style="width:70%"></i></div></div>
-        <div class="actions"><button class="btn btn-primary">Ga verder ▾</button></div></div>
+      <div class="tile"><div class="head orange"><span class="htitle">Inrichtingssessie</span></div>
+        <div class="body"><div class="ttl">Inrichtingsreis De Financiële administratie</div></div>
+        <div class="actions"><button class="btn btn-primary">Start</button></div></div>
       <div class="tile"><div class="head orange"><span class="htitle">Inrichtingssessie</span></div>
         <div class="body"><div class="ttl">Inrichtingsreis CRM</div><div class="status">Nog niet gestart</div></div>
         <div class="actions"><button class="btn btn-outline">Meer informatie</button><button class="btn btn-primary">Start</button></div></div>
@@ -243,5 +248,19 @@
 
     <div style="height:40px"></div>
   </div>
+<script>
+  document.querySelectorAll('.grid .tile').forEach((tile, index) => {
+    const active = index < 2;
+    tile.classList.add(active ? 'is-active' : 'not-started');
+    let status = tile.querySelector('.status');
+    if (!status) {
+      status = document.createElement('div');
+      tile.querySelector('.body').appendChild(status);
+    }
+    status.classList.add('status-label');
+    status.textContent = active ? (index === 0 ? 'Actief · start nu' : 'Actief') : (tile.classList.contains('muted') ? 'Volgt in een latere fase' : 'Nog niet gestart');
+    if (active) tile.querySelector('.btn-primary').textContent = 'Ga verder';
+  });
+</script>
 </body>
 </html>
